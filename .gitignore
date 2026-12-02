@@ -34,7 +34,11 @@ yarn-error.log*
 .env*
 .env.example*
 .env.example
-
+.open-next/
+.wrangler/
+.dev.vars*
+# .env*
+# !.env.example
 # vercel
 .vercel
 
