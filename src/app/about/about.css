@@ -1,0 +1,50 @@
+/* Scoped About page design. Shared header/footer and other routes are unchanged. */
+.agritech-about{--ab-dark:#0d3524;--ab-green:#14803d;--ab-deep:#105c32;--ab-lime:#c3dc76;--ab-soft:#eef6ed;--ab-line:#d5e3d6;--ab-muted:#485a50;--ab-space:clamp(3.5rem,6vw,6rem);color:var(--ab-dark);background:#f8faf7;min-width:0;overflow-x:clip}
+.agritech-about>section{position:relative;isolation:isolate;overflow:clip;min-width:0}
+.agritech-about .shell>*{min-width:0}
+.agritech-about [data-reveal]{animation:none!important}
+.agritech-about .ab-section{padding-block:var(--ab-space)}
+.agritech-about .ab-story-grid,.agritech-about .ab-business-grid,.agritech-about .ab-section-head{display:grid;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.agritech-about .ab-kicker{display:flex;align-items:center;gap:.65rem;color:var(--ab-green);font-size:.75rem;line-height:1.5;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.agritech-about .ab-kicker::before{content:"";width:1.65rem;height:2px;background:currentColor;flex:none}
+.agritech-about h2{font-size:clamp(2rem,3.2vw,3.35rem);font-weight:720;line-height:1.1;letter-spacing:-.035em;font-stretch:93%;margin-top:.85rem;color:var(--ab-dark)}
+.agritech-about h2 em{font-style:normal;color:var(--ab-green)}
+.agritech-about .ab-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+.agritech-about .ab-btn{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:50px;padding:.85rem 1.2rem;border:1px solid transparent;border-radius:.6rem;font-weight:680;font-size:.94rem;line-height:1.3;text-align:center;transition:background-color .25s,border-color .25s,color .25s,box-shadow .25s}
+.agritech-about .ab-btn svg,.agritech-about .ab-link svg{flex:none;transition:transform .25s}
+.agritech-about .ab-btn-lime{background:#a6c93f;color:var(--ab-dark)}
+.agritech-about .ab-btn-outline{border-color:#ffffff70;color:white}
+.agritech-about .ab-btn-green{background:var(--ab-green);color:white}
+.agritech-about .ab-btn-border{border-color:#a9c2ad;color:var(--ab-dark)}
+.agritech-about .ab-story,.agritech-about .ab-business{background:white}
+.agritech-about .ab-lead{font-size:clamp(1.1rem,1.5vw,1.28rem);font-weight:520;line-height:1.65;margin-top:1.2rem}
+.agritech-about .ab-copy{color:var(--ab-muted);line-height:1.7;margin-top:1rem}
+.agritech-about .ab-link,.agritech-about .ab-inline-link{color:var(--ab-green);font-weight:650;text-decoration:underline;text-underline-offset:.3em}
+.agritech-about .ab-link{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.5rem}
+.agritech-about .ab-facts{position:relative;overflow:hidden;background:var(--ab-soft);border:1px solid var(--ab-line);border-radius:1.1rem;padding:clamp(1.2rem,3vw,2rem)}
+.agritech-about .about-field-art{display:block;width:min(52%,11rem);height:auto;margin:0 auto 1rem;color:var(--ab-green)}
+.agritech-about .ab-facts dl{display:grid;gap:0}
+.agritech-about .ab-facts dl>div{padding:.85rem 0;border-top:1px solid #cbdcc9}
+.agritech-about .ab-facts dt{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--ab-muted);font-weight:650}
+.agritech-about .ab-facts dd{font-size:1rem;font-weight:650;line-height:1.45;margin-top:.3rem}
+.agritech-about .ab-market{background:var(--ab-soft);border-block:1px solid var(--ab-line);scroll-margin-top:6rem}
+.agritech-about .ab-section-head{align-items:end;gap:1rem 3rem;margin-bottom:2rem}
+.agritech-about .ab-opportunities{display:grid;gap:1rem}
+.agritech-about .ab-opportunity{height:100%;padding:1.5rem;background:white;border:1px solid var(--ab-line);border-radius:.95rem;transition:box-shadow .25s,border-color .25s}
+.agritech-about .ab-icon{display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:.7rem;background:var(--ab-soft);color:var(--ab-green)}
+.agritech-about .ab-opportunity h3{font-weight:700;font-size:1.18rem;line-height:1.25;margin-top:1rem}
+.agritech-about .ab-opportunity p{color:var(--ab-muted);font-size:.95rem;line-height:1.65;margin-top:.65rem}
+.agritech-about .ab-sector-strip{margin-top:1.5rem;padding:1.5rem;background:var(--ab-dark);color:white;border-radius:1rem;display:grid;gap:1rem}
+.agritech-about .ab-sector-strip h3{font-size:1.1rem;font-weight:700}
+.agritech-about .ab-sector-strip ul{display:grid;gap:.65rem}
+.agritech-about .ab-sector-strip a{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.7rem .8rem;border:1px solid #ffffff35;border-radius:.5rem;font-size:.88rem;line-height:1.4;transition:background-color .25s;color:white}
+.agritech-about .ab-sector-strip a svg{flex:none;color:var(--ab-lime)}
+.agritech-about .ab-business-photo>div{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:1.1rem 1.1rem 1.1rem 2.7rem;background:var(--ab-soft)}
+.agritech-about .ab-business-photo img{transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.agritech-about .ab-business-photo figcaption{font-size:.78rem;color:var(--ab-muted);margin-top:.65rem}
+@media(min-width:640px){.agritech-about .ab-opportunities,.agritech-about .ab-sector-strip ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.agritech-about .ab-business-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.agritech-about .ab-story-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.agritech-about .ab-section-head{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}.agritech-about .ab-opportunities{grid-template-columns:repeat(4,minmax(0,1fr))}.agritech-about .ab-sector-strip ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(hover:hover){.agritech-about .ab-btn-lime:hover{background:#c3dc76}.agritech-about .ab-btn-green:hover{background:var(--ab-deep)}.agritech-about .ab-btn-outline:hover,.agritech-about .ab-sector-strip a:hover{background:#ffffff15}.agritech-about .ab-btn-border:hover{background:var(--ab-soft)}.agritech-about .ab-opportunity:hover{border-color:#9fbea0;box-shadow:0 12px 28px #0d352412}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.agritech-about .ab-btn:hover svg,.agritech-about .ab-link:hover svg{transform:translateX(3px)}.agritech-about .ab-business-photo:hover img{transform:scale(1.035)}}
+@media(max-width:399px){.agritech-about .ab-actions>.ab-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.agritech-about *, .agritech-about *::before,.agritech-about *::after{animation:none!important;transition:none!important}}

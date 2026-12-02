@@ -1,0 +1,10 @@
+import { z } from 'zod';
+export const kinds = ['contact','visitor','exhibitor','brochure'] as const;
+export type Kind = typeof kinds[number];
+export const labels: Record<Kind,string> = {contact:'Contact enquiry',visitor:'Visitor registration',exhibitor:'Exhibitor registration',brochure:'Brochure download'};
+export const booths = ['9 sqm shell scheme','18 sqm shell scheme','27+ sqm custom / bare','Outdoor machinery display','Not sure yet'] as const;
+const text = (max:number) => z.string().trim().max(max);
+const optional = (max:number) => text(max).optional().default('');
+const base = z.object({requestId:z.string().uuid(), captcha:z.string().min(1).max(4096),kind:z.enum(kinds),name:text(100).min(2),company:optional(150),designation:optional(100),phone:text(40).refine(v=>/^[+\d\s().-]+$/.test(v)&&v.replace(/\D/g,'').length>=7&&v.replace(/\D/g,'').length<=15,'Enter a valid phone number'),email:z.string().trim().email().max(254),country:text(100).min(2),category:optional(200),booth:optional(100),products:optional(3000),message:optional(3000),website:optional(300),address:optional(300),interest:optional(200),source:optional(150),consent:z.literal(true),fax:z.string().max(0).optional().default('')}).strict();
+export const leadSchema = base.superRefine((d,c)=>{const need=(key:'company'|'products'|'message')=>{if(!d[key])c.addIssue({code:'custom',path:[key],message:'This field is required'});}; if(d.kind==='exhibitor'){need('company');need('products');if(d.booth&&!booths.some(b=>b===d.booth))c.addIssue({code:'custom',path:['booth'],message:'Choose a valid booth size'});}if(d.kind==='contact')need('message');});
+export type Lead = Omit<z.infer<typeof leadSchema>,'captcha'|'fax'|'requestId'>;

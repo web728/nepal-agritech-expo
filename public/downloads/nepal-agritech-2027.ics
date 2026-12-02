@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nepal Agritech International Expo//2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nepal-agritech-2027@nepalagritech.com.np
+DTSTAMP:20261127T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270221
+SUMMARY:9th Nepal Agritech International Expo 2027
+LOCATION:Bhrikuti Mandap\, Kathmandu\, Nepal
+DESCRIPTION:9th Nepal Agritech International Expo with concurrent events: Nepal Poultry & Livestock International Expo\, Nepal Dairytech\, Nepal Farm Machinery Show\, Nepal Rice & Graintech International Expo and Nepal Vet International Expo. https://www.nepalagritech.com.np
+URL:https://www.nepalagritech.com.np
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,35 @@
+/* Shared inner-page banner. Homepage is unaffected. */
+.page-banner{--pb-accent:#c3dc76;position:relative;isolation:isolate;border-bottom:1px solid #d5e3d6;min-width:0}
+.page-banner-stage{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height:clamp(19rem,29vw,27rem);background:#0d3524;color:#fff}
+.page-banner-photo,.page-banner-shade{position:absolute;inset:0;margin:0;pointer-events:none}
+.page-banner-photo{z-index:-2}
+.page-banner-photo img{object-fit:cover}
+.page-banner-shade{z-index:-1;background:linear-gradient(110deg,rgba(5,35,23,.89),rgba(13,53,36,.79) 55%,rgba(5,35,23,.86))}
+.page-banner--deep .page-banner-shade{background:linear-gradient(110deg,rgba(5,35,23,.94),rgba(13,53,36,.87))}
+.page-banner-caption{position:absolute;bottom:.65rem;right:1rem;color:#fff;background:#092d20e6;padding:.25rem .6rem;font-size:.7rem;z-index:1}
+.page-banner-content{position:relative;text-align:center;padding-block:clamp(3rem,5vw,4.75rem);display:flex;flex-direction:column;align-items:center;min-width:0}
+.page-banner-kicker{color:var(--pb-accent);font-size:.76rem;text-transform:uppercase;letter-spacing:.16em;font-weight:700;line-height:1.5}
+.page-banner h1{font-size:clamp(2.15rem,4.5vw,4rem);line-height:1.08;letter-spacing:-.035em;font-weight:730;color:#fff;max-width:28ch;text-wrap:balance;overflow-wrap:anywhere;margin-top:.85rem}
+.page-banner-badge{margin-bottom:1rem;max-width:100%}
+.page-banner-rule{margin-top:1.15rem}
+.page-banner-rule span{display:block;width:3.25rem;height:3px;background:var(--pb-accent);border-radius:3px}
+.page-banner-intro{max-width:48rem;font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.65;color:#f1f7f0;margin-top:1rem;text-wrap:pretty}
+.page-banner-crumbs{margin-top:1.5rem;font-size:.85rem;color:#e4eee5}
+.page-banner-crumbs ol,.page-banner-crumbs li{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45rem}
+.page-banner-crumbs svg{color:var(--pb-accent);flex:none}
+.page-banner-crumbs [aria-current]{font-weight:650;color:#fff}
+.page-banner-crumbs a:hover{text-decoration:underline;text-underline-offset:.25em}
+.page-banner-art{position:absolute;bottom:-2rem;right:0;width:clamp(9rem,25vw,22rem);color:#c3dc76;opacity:.24;pointer-events:none;z-index:-1}
+.page-banner-art svg{display:block;width:100%;height:auto}
+.page-banner-bottom{background:#f4f8f2;color:#0d3524}
+.page-banner-bottom-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-block:1.1rem}
+.page-banner-facts{display:flex;flex-wrap:wrap;gap:1rem 2rem;min-width:0;flex:1 1 28rem}
+.page-banner-facts>div{display:flex;align-items:center;gap:.7rem;min-width:0}
+.page-banner-facts svg{color:#14803d;flex:none}
+.page-banner-facts dt{color:#485a50;font-size:.72rem;font-weight:550}
+.page-banner-facts dd{font-size:.94rem;font-weight:650;line-height:1.45;overflow-wrap:anywhere}
+.page-banner-actions{--color-navy:#0d3524;max-width:100%;min-width:0}
+.page-banner-actions .btn{max-width:100%;white-space:normal}
+.page-banner-stage :focus-visible{outline-color:#c3dc76}
+@media(max-width:639px){.page-banner-content{padding-block:2.75rem 3.5rem}.page-banner-facts{flex-direction:column;gap:.8rem}.page-banner-actions{width:100%}.page-banner-actions .btn{flex:1 1 auto}.page-banner-caption{font-size:.65rem}}
+@media(prefers-reduced-motion:reduce){.page-banner *{animation:none!important;transition:none!important}}

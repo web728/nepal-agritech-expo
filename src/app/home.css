@@ -1,0 +1,141 @@
+/* All styles are scoped to the homepage. No changes to the global theme. */
+.agritech-home {
+  --h-forest: #0d3524;
+  --h-deep: #105c32;
+  --h-green: #14803d;
+  --h-lime: #a6c93f;
+  --h-paper: #f8faf7;
+  --h-soft: #eef6ed;
+  --h-line: #dce7dc;
+  --h-muted: #485a50;
+  --h-space: clamp(3.5rem, 6.5vw, 6.25rem);
+  color: var(--h-forest);
+  background: var(--h-paper);
+  min-width: 0;
+  overflow-x: clip;
+}
+.agritech-home > section { position: relative; isolation: isolate; overflow: clip; min-width: 0; }
+.agritech-home .shell > *, .agritech-home .home-reveal { min-width: 0; }
+.agritech-home [data-reveal] { animation: none !important; }
+.agritech-home .home-section { padding-block: var(--h-space); }
+.agritech-home .home-kicker { display: flex; align-items: center; gap: .65rem; color: var(--h-green); font-size: .75rem; font-weight: 700; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; }
+.agritech-home .home-kicker::before { content: ""; display: inline-block; width: 1.7rem; height: 2px; background: currentColor; flex: none; }
+.agritech-home .home-kicker-light { color: #d4e992; }
+.agritech-home .home-kicker span { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.agritech-home .home-heading { margin-top: .9rem; color: var(--h-forest); font-size: clamp(2rem, 3.4vw, 3.55rem); font-weight: 720; line-height: 1.08; letter-spacing: -.045em; font-stretch: 93%; }
+.agritech-home .home-heading em { color: var(--h-green); font-style: normal; }
+.agritech-home .home-body { color: var(--h-muted); line-height: 1.7; }
+.agritech-home .home-lead { color: var(--h-forest); font-size: clamp(1.1rem, 1.5vw, 1.28rem); line-height: 1.65; font-weight: 520; }
+.agritech-home .home-text-link { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.5rem; color: var(--h-green); font-weight: 680; text-decoration: underline; text-decoration-color: #14803d55; text-underline-offset: .35em; }
+.agritech-home .home-text-link svg, .agritech-home .home-button svg { flex: none; transition: transform .25s ease; }
+.agritech-home .home-button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: .75rem; padding: .85rem 1.25rem; border: 1px solid transparent; border-radius: .6rem; font-size: .95rem; font-weight: 680; line-height: 1.3; text-align: center; transition: background-color .25s, border-color .25s, color .25s, box-shadow .25s; }
+.agritech-home .home-button-lime { background: var(--h-lime); color: var(--h-forest); }
+.agritech-home .home-button-outline { border-color: #ffffff65; color: white; }
+.agritech-home .home-button-green { background: var(--h-green); color: white; }
+.agritech-home .home-hero { color: white; background: radial-gradient(ellipse at 83% 18%, #226a3b 0%, transparent 48%), linear-gradient(115deg, #092d20 0%, #0d3524 48%, #105c32 100%); }
+.agritech-home .home-hero-grid { display: grid; gap: 2rem; padding-block: clamp(2.6rem, 5.5vw, 5.25rem); align-items: center; }
+.agritech-home .home-h1 { font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 760; line-height: 1.03; letter-spacing: -.048em; font-stretch: 87%; margin-top: 1.4rem; color: white; }
+.agritech-home .home-h1 span { color: #c3dc76; display: block; }
+.agritech-home .home-tagline { font-size: clamp(1.08rem, 1.7vw, 1.4rem); font-weight: 600; margin-top: 1.25rem; color: white; }
+.agritech-home .home-hero-description { max-width: 35rem; color: #dce9df; line-height: 1.65; margin-top: .75rem; }
+.agritech-home .home-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.65rem; }
+.agritech-home .home-download { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: #eff6ed; font-size: .85rem; margin-top: 1.35rem; text-decoration: underline; text-underline-offset: .25em; }
+.agritech-home .home-download span { color: #c7dacb; font-weight: 400; }
+.agritech-home .home-hero-visual { position: relative; min-width: 0; padding: .6rem .6rem 0; }
+.agritech-home .home-hero-art { position: absolute; width: 57%; height: auto; right: -6%; top: -12%; color: #c3dc76; pointer-events: none; }
+.agritech-home .home-hero-photo { position: relative; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 1.1rem 1.1rem 1.1rem 3rem; border: 1px solid #ffffff35; background: #184b33; box-shadow: 0 18px 48px #001b1350; }
+.agritech-home .home-photo-label { position: absolute; bottom: .8rem; right: .8rem; padding: .3rem .6rem; background: #092d20de; color: white; font-size: .72rem; border-radius: .3rem; }
+.agritech-home .home-event-wrap { position: relative; margin: 1rem 0 0; }
+.agritech-home .home-event-card { display: grid; gap: .8rem; padding: 1.05rem 1.15rem; background: #f2f7e8; border-radius: .8rem; color: var(--h-forest); border: 1px solid #d5e5bc; }
+.agritech-home .home-date, .agritech-home .home-location { display: flex; align-items: center; gap: .7rem; }
+.agritech-home .home-date svg, .agritech-home .home-location svg { color: var(--h-green); flex: none; }
+.agritech-home .home-event-card strong, .agritech-home .home-event-card span { display: block; }
+.agritech-home .home-event-card strong { font-weight: 700; font-size: .95rem; line-height: 1.4; }
+.agritech-home .home-event-card span { font-size: .75rem; color: #4b6555; }
+.agritech-home .home-fact-rail { background: #08291e88; border-top: 1px solid #ffffff20; }
+.agritech-home .home-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.agritech-home .home-facts > div { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 1.1rem .75rem; border-bottom: 1px solid #ffffff18; }
+.agritech-home .home-facts > div:nth-child(even) { border-left: 1px solid #ffffff20; padding-left: 1.1rem; }
+.agritech-home .home-facts dt { order: 2; font-size: .78rem; color: #d2e2d6; margin-top: .3rem; }
+.agritech-home .home-facts dd { order: 1; color: #c3dc76; font-size: clamp(1.45rem, 2.7vw, 2rem); font-weight: 720; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.agritech-home .home-about { background: white; }
+.agritech-home .home-about-grid { display: grid; gap: 2rem; align-items: center; }
+.agritech-home .home-about-art { display: flex; min-height: 20rem; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; position: relative; overflow: hidden; border: 1px solid #cfe0c5; border-radius: 1.25rem; background: radial-gradient(ellipse at 50% 0%, #e4f1cf, #eef6ed 65%); padding: 1.5rem; }
+.agritech-home .home-about-svg { width: min(100%, 19rem); color: var(--h-green); }
+.agritech-home .home-about-art > span { color: var(--h-forest); font-size: .8rem; font-weight: 670; text-transform: uppercase; letter-spacing: .14em; text-align: center; line-height: 1.6; }
+.agritech-home .home-about .home-lead { margin-top: 1.4rem; }
+.agritech-home .home-about .home-body { margin-top: .85rem; }
+.agritech-home .home-sectors { background: var(--h-soft); border-block: 1px solid #e0e9df; }
+.agritech-home .home-section-heading { display: grid; align-items: end; gap: 1rem; margin-bottom: 2rem; }
+.agritech-home .home-section-heading > .home-body { max-width: 30rem; }
+.agritech-home .home-sector-grid { display: grid; gap: 1.1rem; }
+.agritech-home .home-sector-item, .agritech-home .home-sector-item > .home-reveal { height: 100%; }
+.agritech-home .home-sector-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: white; border: 1px solid #d4e3d4; border-radius: 1rem; box-shadow: 0 3px 12px #0d352407; transition: border-color .3s, box-shadow .3s; }
+.agritech-home .home-sector-photo { position: relative; aspect-ratio: 16 / 10; background: #dfe9dc; overflow: hidden; }
+.agritech-home .home-sector-photo img, .agritech-home .home-participate-photo img { transition: transform .65s cubic-bezier(.22,1,.36,1); }
+.agritech-home .home-sector-content { position: relative; flex: 1; min-height: 7rem; padding: 1.1rem 3.6rem 1.25rem 1.2rem; }
+.agritech-home .home-sector-role { display: block; font-size: .7rem; font-weight: 650; text-transform: uppercase; letter-spacing: .075em; color: var(--h-green); }
+.agritech-home .home-sector-content h3 { color: var(--h-forest); font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.2; font-weight: 690; margin-top: .5rem; overflow-wrap: anywhere; }
+.agritech-home .home-sector-arrow { position: absolute; display: grid; place-items: center; right: .9rem; top: 1.2rem; width: 2.5rem; height: 2.5rem; background: #edf5e9; color: var(--h-green); border-radius: 50%; transition: color .25s, background .25s; }
+.agritech-home .home-all-sectors { margin-top: 1.8rem; }
+.agritech-home .home-opportunities { background: linear-gradient(120deg, #0d3524, #105c32); color: white; }
+.agritech-home .home-opportunities .home-heading { color: white; }
+.agritech-home .home-opportunities .home-heading em { color: #c3dc76; }
+.agritech-home .home-opportunities .home-body { color: #dae9dc; }
+.agritech-home .home-opportunity-grid { display: grid; gap: 1rem; }
+.agritech-home .home-opportunity-grid > div > .home-reveal { height: 100%; }
+.agritech-home .home-opportunity { height: 100%; border: 1px solid #ffffff2b; border-radius: .9rem; padding: clamp(1.3rem, 2.5vw, 2rem); background: #ffffff09; }
+.agritech-home .home-icon { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; background: #c3dc761a; border: 1px solid #c3dc7655; border-radius: .7rem; color: #c3dc76; }
+.agritech-home .home-opportunity h3 { margin-top: 1.2rem; color: white; font-size: 1.25rem; font-weight: 650; line-height: 1.2; }
+.agritech-home .home-opportunity p { margin-top: .8rem; color: #dae9dc; font-size: .95rem; line-height: 1.65; }
+.agritech-home .home-light-link { color: #d4e992; text-decoration-color: #d4e99255; }
+.agritech-home .home-participate { background: white; }
+.agritech-home .home-participate-grid { display: grid; gap: 1.3rem; margin-top: 2rem; }
+.agritech-home .home-participate-item, .agritech-home .home-participate-item > .home-reveal { height: 100%; }
+.agritech-home .home-participate-card { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--h-line); border-radius: 1.1rem; overflow: hidden; background: var(--h-paper); }
+.agritech-home .home-participate-photo { position: relative; aspect-ratio: 16 / 8.5; overflow: hidden; background: #dfe9dc; }
+.agritech-home .home-participate-copy { display: flex; flex-direction: column; flex: 1; padding: clamp(1.25rem, 3vw, 2rem); }
+.agritech-home .home-participate-copy h3 { margin-top: .8rem; color: var(--h-forest); font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.15; font-weight: 700; letter-spacing: -.025em; }
+.agritech-home .home-participate-copy ul { display: grid; gap: .8rem; margin-block: 1.3rem 1.7rem; }
+.agritech-home .home-participate-copy li { display: flex; gap: .65rem; align-items: start; color: var(--h-muted); font-size: .95rem; }
+.agritech-home .home-participate-copy li svg { color: var(--h-green); flex: none; margin-top: .2rem; }
+.agritech-home .home-participate-copy .home-button { margin-top: auto; align-self: flex-start; }
+.agritech-home .home-partners { background: var(--h-paper); border-top: 1px solid var(--h-line); --color-navy: #0d3524; --color-navy-900: #124630; --color-navy-950: #09291b; }
+.agritech-home .home-partner-heading { max-width: 52rem; margin-inline: auto; text-align: center; }
+.agritech-home .home-partner-heading .home-kicker { justify-content: center; }
+.agritech-home .home-partner-heading .home-body { margin-top: .9rem; }
+.agritech-home .home-credentials { margin-top: 2rem; border: 1px solid var(--h-line); border-radius: 1rem; overflow: hidden; background: white; }
+.agritech-home .home-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.75rem; }
+@media (min-width: 640px) {
+  .agritech-home .home-sector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agritech-home .home-event-card { grid-template-columns: 1fr 1fr; }
+  .agritech-home .home-location { border-left: 1px solid #cbdcc4; padding-left: .85rem; }
+  .agritech-home .home-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .agritech-home .home-facts > div { border-bottom: 0; }
+  .agritech-home .home-facts > div + div { border-left: 1px solid #ffffff20; padding-left: 1.2rem; }
+}
+@media (min-width: 768px) {
+  .agritech-home .home-about-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); }
+  .agritech-home .home-opportunity-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .agritech-home .home-participate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .agritech-home .home-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+  .agritech-home .home-sector-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .agritech-home .home-section-heading { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 3rem; }
+}
+@media (max-width: 420px) { .agritech-home .home-hero-actions .home-button { width: 100%; } }
+@media (hover: hover) and (pointer: fine) {
+  .agritech-home .home-button-lime:hover { background: #d0e591; }
+  .agritech-home .home-button-outline:hover { background: #ffffff12; border-color: white; }
+  .agritech-home .home-button-green:hover { background: #105c32; }
+  .agritech-home .home-button:hover svg, .agritech-home .home-text-link:hover svg { transform: translateX(4px); }
+  .agritech-home .home-sector-card:hover { border-color: #9ebc98; box-shadow: 0 12px 25px #0d352415; }
+  .agritech-home .home-sector-card:hover img, .agritech-home .home-participate-card:hover img { transform: scale(1.055); }
+  .agritech-home .home-sector-card:hover .home-sector-arrow { color: white; background: var(--h-green); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agritech-home .home-reveal { opacity: 1 !important; transform: none !important; }
+  .agritech-home *, .agritech-home *::before, .agritech-home *::after { transition: none !important; animation: none !important; }
+  .agritech-home .home-sector-card:hover img, .agritech-home .home-participate-card:hover img, .agritech-home .home-button:hover svg, .agritech-home .home-text-link:hover svg { transform: none; }
+}

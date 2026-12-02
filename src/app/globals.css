@@ -1,0 +1,533 @@
+@import "tailwindcss";
+
+/* Archivo's "Et"-style ampersand reads like "Ɛ" at text sizes; borrow a conventional "&"
+   from the system sans for that single character (official names use "&" heavily). */
+@font-face {
+  font-family: "Amp";
+  src: local("Arial"), local("ArialMT"), local("Helvetica Neue"), local("Helvetica"), local("Roboto"), local("Liberation Sans");
+  unicode-range: U+0026;
+  font-weight: 100 550;
+}
+@font-face {
+  font-family: "Amp";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("HelveticaNeue-Bold"), local("Helvetica Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold");
+  unicode-range: U+0026;
+  font-weight: 551 900;
+}
+
+/* ------------------------------------------------------------------
+   Nepal Agritech 2027 — design tokens
+   Navy, greens and lime are sampled from the official 9th edition logo;
+   harvest gold is taken from the brochure's yellow panels.
+------------------------------------------------------------------- */
+@theme {
+  --color-navy: #0a2b4a;
+  --color-navy-900: #082339;
+  --color-navy-950: #051829;
+  --color-forest: #0d3524;
+  --color-forest-800: #124630;
+  --color-green: #14803d;
+  --color-leaf: #3fae4a;
+  --color-lime: #a6c93f;
+  --color-gold: #f2b630;
+  --color-gold-soft: #f9dc8c;
+  --color-paper: #f8faf7;
+  --color-sand: #ebe7dc;
+  --color-ink: #0e1d2a;
+  --color-muted: #4a5864;
+  --color-line: #d5ded4;
+
+  --color-surface: #ffffff;
+  --color-soft-green: #eef6ed;
+  --color-green-dark: #0f6330;
+  --color-danger: #b42318;
+  --color-success: #146c38;
+  --color-warning: #925b08;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.875rem;
+
+  --breakpoint-xs: 26rem;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+@theme inline {
+  --font-sans: "Amp", var(--font-archivo), Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: var(--header-offset, 6rem);
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: "Amp", var(--font-archivo), Arial, Helvetica, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-navy-950);
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus-ring, var(--color-navy));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark {
+    --focus-ring: var(--color-gold);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Typography & layout primitives
+------------------------------------------------------------------- */
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 86rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  /* Container query context so bleed layouts can align to the shell grid */
+  .cq {
+    container-type: inline-size;
+  }
+  .pad-shell-left {
+    padding-left: max(clamp(1.25rem, 4vw, 3rem), calc((100cqw - 86rem) / 2 + clamp(1.25rem, 4vw, 3rem)));
+  }
+  .pad-shell-right {
+    padding-right: max(clamp(1.25rem, 4vw, 3rem), calc((100cqw - 86rem) / 2 + clamp(1.25rem, 4vw, 3rem)));
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    font-weight: 600;
+    font-stretch: 118%;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--eyebrow-color, var(--color-green));
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 2px;
+    background: currentColor;
+    flex: none;
+  }
+  .eyebrow--plain::before {
+    display: none;
+  }
+
+  .display {
+    font-size: clamp(2.5rem, 1.05rem + 5.4vw, 6.25rem);
+    line-height: 1.04;
+    font-weight: 720;
+    font-stretch: 84%;
+    letter-spacing: -0.028em;
+  }
+  .headline {
+    font-size: clamp(2.125rem, 1.25rem + 3vw, 4rem);
+    line-height: 1.08;
+    font-weight: 700;
+    font-stretch: 86%;
+    letter-spacing: -0.024em;
+  }
+  .headline-sm {
+    font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem);
+    line-height: 1.04;
+    font-weight: 680;
+    font-stretch: 88%;
+    letter-spacing: -0.02em;
+  }
+  .title {
+    font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
+    line-height: 1.18;
+    font-weight: 640;
+    font-stretch: 94%;
+    letter-spacing: -0.012em;
+  }
+  .lead {
+    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .meta {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-stretch: 110%;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .numeral {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-stretch: 80%;
+  }
+  .prose-body > * + * {
+    margin-top: 1.1em;
+  }
+
+  /* Buttons ------------------------------------------------------ */
+  .btn {
+    --btn-bg: var(--color-navy);
+    --btn-fg: #fff;
+    --btn-border: var(--btn-bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.5rem;
+    border: 1.5px solid var(--btn-border);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-size: 0.9375rem;
+    font-weight: 620;
+    font-stretch: 104%;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      background-color 200ms var(--ease-out-soft),
+      color 200ms var(--ease-out-soft),
+      border-color 200ms var(--ease-out-soft);
+  }
+  .btn svg {
+    flex: none;
+    transition: transform 220ms var(--ease-out-soft);
+  }
+  .btn:not(:disabled):hover svg {
+    transform: translateX(3px);
+  }
+  .btn--gold {
+    --btn-bg: var(--color-gold);
+    --btn-fg: var(--color-navy-950);
+    --focus-ring: var(--color-navy);
+  }
+  .btn--gold:hover {
+    --btn-bg: var(--color-gold-soft);
+  }
+  .btn--navy:hover {
+    --btn-bg: var(--color-navy-950);
+  }
+  .btn--green {
+    --btn-bg: var(--color-green);
+  }
+  .btn--green:hover {
+    --btn-bg: #0f6f39;
+  }
+  .btn--ghost-light {
+    --btn-bg: transparent;
+    --btn-fg: #fff;
+    --btn-border: rgb(255 255 255 / 0.45);
+  }
+  .btn--ghost-light:hover {
+    --btn-border: #fff;
+    --btn-bg: rgb(255 255 255 / 0.08);
+  }
+  .btn--ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-navy);
+    --btn-border: rgb(10 43 74 / 0.35);
+  }
+  .btn--ghost:hover {
+    --btn-border: var(--color-navy);
+    --btn-bg: rgb(10 43 74 / 0.04);
+  }
+  .on-gold .btn--navy {
+    --focus-ring: var(--color-navy);
+  }
+
+  /* Text link with arrow ---------------------------------------- */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 620;
+    font-stretch: 104%;
+    color: var(--link-color, var(--color-navy));
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.35em;
+    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+    transition: text-decoration-color 200ms ease;
+  }
+  .link-arrow:hover {
+    text-decoration-color: currentColor;
+  }
+  .link-arrow svg {
+    transition: transform 220ms var(--ease-out-soft);
+  }
+  .link-arrow:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* Lists with square markers (echoes brochure bullets, refined) */
+  .ticks {
+    display: grid;
+    gap: 0;
+  }
+  .ticks > li {
+    position: relative;
+    padding: 0.8rem 0 0.8rem 1.6rem;
+    border-top: 1px solid var(--tick-line, var(--color-line));
+    line-height: 1.45;
+  }
+  .ticks > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.32rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--tick-color, var(--color-green));
+  }
+
+  /* Photography ---------------------------------------------------- */
+  .photo {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-sand);
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo-grade img {
+    filter: saturate(0.92) contrast(1.03);
+  }
+
+  /* Mountain-ridge frame: echoes the stepped flank of the logo mark */
+  .ridge {
+    clip-path: polygon(15% 5%, 22% 5%, 25% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .ridge-soft {
+    clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* Header nav underline ---------------------------------------- */
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    font-size: 0.9375rem;
+    font-weight: 560;
+    font-stretch: 102%;
+    color: var(--color-ink);
+    transition: color 180ms ease;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: var(--color-green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 240ms var(--ease-out-soft);
+  }
+  .nav-link:hover,
+  .nav-link[aria-current="page"] {
+    color: var(--color-green);
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Native <details> accordion -------------------------------------- */
+  .disclosure > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+  .disclosure .disclosure-icon {
+    transition: transform 240ms var(--ease-out-soft);
+  }
+  .disclosure[open] .disclosure-icon {
+    transform: rotate(45deg);
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -5rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-gold);
+    color: var(--color-navy-950);
+    font-weight: 700;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion — CSS only, content is always visible without it.
+------------------------------------------------------------------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: polygon(100% 5%, 100% 5%, 100% 0, 100% 0, 100% 100%, 100% 100%);
+  }
+  to {
+    clip-path: polygon(15% 5%, 22% 5%, 25% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0.85;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-rise {
+    animation: rise 520ms var(--ease-out-soft) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  .anim-unveil {
+    animation: unveil 800ms var(--ease-out-soft) 120ms both;
+  }
+  .anim-settle img {
+    animation: settle 1000ms var(--ease-out-soft) both;
+  }
+
+  /* Scroll-linked section reveal (progressive enhancement, no JS). */
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+
+
+/* Shared UI primitives — opt in per component. */
+@layer components {
+  .section-space { padding-block: clamp(3rem, 7vw, 6rem); }
+  .surface-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    min-width: 0;
+  }
+  .btn--primary { --btn-bg: var(--color-green); }
+  .btn--primary:hover { --btn-bg: var(--color-green-dark); }
+  .btn:disabled, .btn[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .on-dark .btn { --focus-ring: var(--color-gold); }
+  .on-dark .btn--gold { --focus-ring: #fff; }
+  .form-field { display: grid; gap: 0.4rem; min-width: 0; }
+  .form-label { font-size: 0.9375rem; font-weight: 600; color: var(--color-navy); }
+  .form-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid #85988a;
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+  textarea.form-control { min-height: 8rem; resize: vertical; }
+  .form-control::placeholder { color: #64736b; opacity: 1; }
+  .form-control:focus {
+    outline: 2px solid var(--color-green);
+    outline-offset: 2px;
+    border-color: var(--color-green);
+  }
+  .form-control[aria-invalid="true"] { border-color: var(--color-danger); }
+  .form-control:disabled { background: var(--color-soft-green); cursor: not-allowed; }
+  .form-help, .form-error, .form-success { font-size: 0.875rem; line-height: 1.5; }
+  .form-help { color: var(--color-muted); }
+  .form-error { color: var(--color-danger); }
+  .form-success { color: var(--color-success); }
+  .form-check { accent-color: var(--color-green); width: 1.125rem; height: 1.125rem; }
+  .prose-body { overflow-wrap: anywhere; }
+  .prose-body a:not(.btn) { text-decoration: underline; text-underline-offset: 0.18em; }
+  .card-hover { transition: transform 240ms var(--ease-out-soft), box-shadow 240ms var(--ease-out-soft); }
+  .photo-hover img { transition: transform 500ms var(--ease-out-soft); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgb(10 43 74 / 0.09); }
+    .photo-hover:hover img { transform: scale(1.035); }
+  }
+}
+
+/* Never conceal keyboard focus or leave motion-dependent content hidden. */
+[data-reveal]:focus-within { animation: none; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .anim-rise, .anim-unveil, .anim-settle img, [data-reveal] {
+    animation: none !important;
+    opacity: 1;
+  }
+  .btn, .btn svg, .link-arrow svg, .nav-link::after,
+  .disclosure-icon, .card-hover, .photo-hover img, .form-control {
+    transition: none !important;
+  }
+  .btn:hover svg, .link-arrow:hover svg { transform: none; }
+}

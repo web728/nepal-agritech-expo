@@ -1,0 +1,2 @@
+// Set LEAD_WORKER_URL and LEAD_WORKER_SECRET in scheduler environment.
+const url=process.env.LEAD_WORKER_URL,secret=process.env.LEAD_WORKER_SECRET;if(!url||!secret)throw Error('Set worker URL and secret');const r=await fetch(url,{method:'POST',headers:{Authorization:`Bearer ${secret}`},signal:AbortSignal.timeout(65000)});if(!r.ok)throw Error(`Worker returned ${r.status}`);console.log('Retry scan complete');
