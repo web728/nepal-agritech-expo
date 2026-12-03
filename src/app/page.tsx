@@ -102,30 +102,44 @@ export default function HomePage() {
             />
           </div>
           <div className="expo-hero-shade" aria-hidden="true" />
-          <div className="shell expo-hero-stage-inner">
-            <div className="expo-hero-copy">
-              <Reveal entrance>
-                <p className="expo-hero-eyebrow"><span aria-hidden="true" />{event.format}</p>
-              </Reveal>
-              <h1 id="hero-title" className="expo-hero-title">
-                {event.editionOrdinal} Nepal Agritech
-                <span>International Expo <strong>{event.year}</strong></span>
-              </h1>
-              <Reveal entrance delay={0.1}>
-                <p className="expo-hero-tagline">The meeting place for agricultural technology and trade.</p>
-                <p className="expo-hero-intro">Discover machinery, innovations and business opportunities across Nepal’s agricultural industry.</p>
-                <div className="expo-hero-actions">
-                  <Link href={registration.stand.href} className="expo-hero-primary">
-                    Book a stand <ArrowRight size={20} aria-hidden="true" />
-                  </Link>
-                  <Link href={registration.visit.href} className="expo-hero-secondary">
-                    Register as visitor <ArrowUpRight size={19} aria-hidden="true" />
-                  </Link>
-                </div>
-              </Reveal>
-            </div>
-            <span className="expo-hero-caption">Live demonstration · Previous edition</span>
-          </div>
+        <div className="shell expo-hero-stage-inner">
+  <div className="expo-hero-copy">
+    <Reveal entrance>
+      <p className="expo-hero-eyebrow">
+        <span aria-hidden="true" />
+        {event.format}
+      </p>
+    </Reveal>
+
+    <h1 id="hero-title" className="expo-hero-title">
+      {event.editionOrdinal} Nepal Agritech
+      <span>
+        International Expo <strong>{event.year}</strong>
+      </span>
+    </h1>
+
+    <Reveal entrance delay={0.1}>
+      <p className="expo-hero-tagline">
+        NEPAL'S LARGEST EXHIBITION ON AGRICULTURE, FARM MACHINERY,
+        POULTRY, DAIRY, FISHERIES, LIVESTOCK, FOOD, BEVERAGES & TECHNOLOGIES
+      </p>
+
+      <div className="expo-hero-actions">
+        <Link href={registration.stand.href} className="expo-hero-primary">
+          Book a stand <ArrowRight size={20} aria-hidden="true" />
+        </Link>
+
+        <Link href={registration.visit.href} className="expo-hero-secondary">
+          Register as visitor <ArrowUpRight size={19} aria-hidden="true" />
+        </Link>
+      </div>
+    </Reveal>
+  </div>
+
+  <span className="expo-hero-caption">
+    Live demonstration · Previous edition
+  </span>
+</div>
           <svg className="expo-hero-contours" viewBox="0 0 500 160" fill="none" aria-hidden="true" focusable="false">
             {Array.from({ length: 6 }, (_, i) => (
               <path key={i} d={`M-20 ${80 + i * 16} C120 ${-35 + i * 16} 280 ${175 + i * 16} 520 ${15 + i * 16}`} stroke="currentColor" strokeWidth="1.2" />
